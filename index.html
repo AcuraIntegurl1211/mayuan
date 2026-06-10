@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>马原选择题复习</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">本地选择题复习</p>
+        <h1>马原刷题复习</h1>
+      </div>
+      <div class="header-actions">
+        <button id="restartBtn" class="button button-secondary" type="button">重新开始练习</button>
+        <button id="clearAllBtn" class="button button-danger" type="button">清空所有本地数据</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-panel" aria-label="复习控制">
+        <div class="control-grid">
+          <label class="field">
+            <span>刷题模式</span>
+            <select id="modeSelect">
+              <option value="ordered">顺序刷题</option>
+              <option value="random">随机刷题</option>
+              <option value="wrong">只刷错题</option>
+              <option value="favorite">只刷收藏题</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>章节</span>
+            <select id="chapterFilter">
+              <option value="all">全部章节</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>难度</span>
+            <select id="difficultyFilter">
+              <option value="all">全部难度</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>题型</span>
+            <select id="typeFilter">
+              <option value="all">全部题型</option>
+              <option value="single">单选题</option>
+              <option value="multiple">多选题</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="quick-actions">
+          <button id="enterWrongBtn" class="button button-secondary" type="button">进入错题本</button>
+          <button id="clearWrongBtn" class="button button-secondary" type="button">清空错题本</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="练习统计">
+        <div class="stat-card">
+          <span>总题数</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>当前练习</span>
+          <strong id="practiceCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>已答题</span>
+          <strong id="answeredCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>正确题数</span>
+          <strong id="correctCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>错误题数</span>
+          <strong id="wrongCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>正确率</span>
+          <strong id="accuracyRate">0%</strong>
+        </div>
+        <div class="stat-card">
+          <span>错题本</span>
+          <strong id="wrongBookCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>收藏题</span>
+          <strong id="favoriteCount">0</strong>
+        </div>
+      </section>
+
+      <section id="messageArea" class="message hidden" aria-live="polite"></section>
+
+      <section id="emptyState" class="empty-state hidden">
+        <h2 id="emptyTitle">暂无题目</h2>
+        <p id="emptyText">当前条件下没有可练习的题目。</p>
+      </section>
+
+      <section id="questionCard" class="question-card hidden" aria-label="题目">
+        <div class="question-top">
+          <div>
+            <p id="progressText" class="progress-text">第 0 / 0 题</p>
+            <p id="answerStateText" class="answer-state">当前状态：未作答</p>
+          </div>
+          <button id="favoriteBtn" class="button button-secondary" type="button">收藏</button>
+        </div>
+
+        <div id="metaRow" class="meta-row"></div>
+
+        <h2 id="questionText" class="question-text"></h2>
+
+        <form id="optionsForm" class="options-list"></form>
+
+        <div id="resultPanel" class="result-panel hidden">
+          <div id="resultBadge" class="result-badge"></div>
+          <p id="userAnswerText"></p>
+          <p id="correctAnswerText"></p>
+          <p id="explanationText" class="explanation"></p>
+        </div>
+
+        <div class="question-actions">
+          <button id="prevBtn" class="button button-secondary" type="button">上一题</button>
+          <button id="submitBtn" class="button button-primary" type="button">提交答案</button>
+          <button id="explanationBtn" class="button button-secondary" type="button">查看解析</button>
+          <button id="removeWrongBtn" class="button button-secondary hidden" type="button">从错题本移除</button>
+          <button id="nextBtn" class="button button-secondary" type="button">下一题</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
